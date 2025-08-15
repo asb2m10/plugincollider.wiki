@@ -1,0 +1,3 @@
+# PluginCollider
+
+PluginCollider is a implementation of [scsynth](https://doc.sccode.org/Guides/ClientVsServer.html) (the SuperCollider server part) to be run into a DAW plugin directly. While PluginCollider can listen to sclang OSC messages, the intended workflow is to build precompiled [SynthDefs](https://doc.sccode.org/Classes/SynthDef.html) and include them into the DAW plugin instance so sclang is not needed once you load your DAW project.
