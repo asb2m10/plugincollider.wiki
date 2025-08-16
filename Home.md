@@ -15,5 +15,5 @@ It is possible with the UI to drag nodes to change the order within the group.
 
 ## SuperCollider plugins
 
-If PluginCollider was only distributed as source (and the user builds it) this wouldn't be a problem. Because of macOS strict binary notarization dependencies, Windows binaries that requires .DLLs on the path; user experience was bad for first experience. For now, everything is compiled with `SC_DYNAMIC_PLUGINS` so everything works out of the box.
+If PluginCollider was only distributed as source (and the user builds it) this wouldn't be a problem. Because of macOS strict binary notarization dependencies, Windows binaries that requires .DLLs on the path; user experience was bad for first try. For now, everything is compiled with `SC_DYNAMIC_PLUGINS` so everything works out of the box.
 
