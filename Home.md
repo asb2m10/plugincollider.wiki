@@ -33,6 +33,14 @@ When processing midi note nodes, PluginCollider will use these parameters to con
 * `amp` this parameter will be set as the midi velocity converted from 0 to 127 to 0.0 to 1.0
 * `gate` this parameter will be set to 0 when the midi note off event is received
 
+## ControlBus and parameteres
+
+SynthDef parameters are read from the scsynthdef file. Since we don't have any metadata about those parameteres (especially for the range), PluginCollider will try to guess it from the name and value.
+
+SuperCollider controlbus are linked to DAW plugin parameters. In the ControlBus project tree, you can set the name and the range of 32 different controlbus. The name and range should be visible from the DAW.
+
+It is possible to link a SynthDef parameter to a controlbus by clicking on assign. PluginCollider will also ask if you want to reconfigure the controlbus with the same range value of the SynthDef. By assigning a controlbus, the parameter becomes "grey out" in the SynthDef panel since is it now controlled by the controlbus. 
+
 ## SuperCollider plugins
 
 If PluginCollider was only distributed as source (and the user builds it) this wouldn't be a problem. Because of macOS strict binary notarization dependencies, Windows binaries that requires .DLLs on the path; user experience was bad for first try. For now, everything is compiled with `SC_DYNAMIC_PLUGINS` set to false so everything works out of the box.
