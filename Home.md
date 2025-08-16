@@ -13,6 +13,26 @@ Within a project you can have a SynthDef hierarchy where midi note nodes (Synthd
 
 It is possible with the UI to drag nodes to change the order within the group. You can use the context menu to add or remove a node.
 
+### SCSynthDef format
+
+The quickest way to generate a SCSynthDef file from scalng is to use the `.writeDefFile(".");` method so a file will be created in the current directory with the SCSynthDef name.
+
+Also, if you want your DAW input signal, use the SoundIn UGen.
+
+```sclang
+SynthDef("testfx2b",{|out = 0, vol = 1|
+	var sig;
+	sig = SoundIn.ar([0,1]);     /* <==== READ INPUT FROM DAW */
+ 	ReplaceOut.ar(out, sig*vol);
+}).writeDefFile(".");
+```
+
+When processing midi note nodes, PluginCollider will use these parameters to control the midi message. If they are omitted, the node will still be triggered, but with the default value of the SynthDef.
+
+* `freq` this parameter will be set as the midi note that triggered the event in hertz
+* `amp` this parameter will be set as the midi velocity converted from 0 to 127 to 0.0 to 1.0
+* `gate` this parameter will be set to 0 when the midi note off event is received
+
 ## SuperCollider plugins
 
 If PluginCollider was only distributed as source (and the user builds it) this wouldn't be a problem. Because of macOS strict binary notarization dependencies, Windows binaries that requires .DLLs on the path; user experience was bad for first try. For now, everything is compiled with `SC_DYNAMIC_PLUGINS` set to false so everything works out of the box.
