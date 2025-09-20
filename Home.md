@@ -48,10 +48,11 @@ required.
 When processing MIDI Note nodes, PluginCollider will look for these
 parameters in the SynthDef:
 
--   `freq`: Set to the frequency (Hz) of the MIDI note that triggered
-    the event.
--   `amp`: Set to the MIDI velocity, scaled from 0--127 to 0.0--1.0.
--   `gate`: Set to 0 when the MIDI note-off event is received.
+| Midi Event         | ScSynDef args | Conversion                                                          |
+| ------------------ | ------------- | ------------------------------------------------------------------- |
+| note-on midi note  | freq          | Converts midi node (0-127) to frequency (hz)                        |
+| note-on velocity   | amp           | Converts midi velocity (0-127) to amp(0.0-1.0), linearly (for now). |
+| note-off           | gate          | Sends gate=0 on midi note off                                       |
 
 If these parameters are omitted, the node will still be triggered, but
 with the SynthDef's default values.
